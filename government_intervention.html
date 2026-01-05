@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Intervention | A-Level Economics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a4d6f;
+            --secondary: #c85a3f;
+            --accent: #e89b5c;
+            --background: #f9f5f0;
+            --text: #2a2a2a;
+            --light-bg: #ffffff;
+            --border: #d4c5b9;
+            --success: #5a8f6f;
+            --warning: #d97f3f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #2a6d94 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .topic-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 400;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .intro-section {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            border-left: 6px solid var(--secondary);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            animation: fadeIn 0.8s ease-out 0.6s both;
+        }
+
+        .intro-section h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .main-content {
+            animation: fadeIn 0.8s ease-out 0.8s both;
+        }
+
+        .sidebar {
+            animation: fadeInRight 0.8s ease-out 1s both;
+        }
+
+        .section {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .section h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .section h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin: 2rem 0 1rem;
+        }
+
+        .subsection {
+            background: linear-gradient(to right, rgba(232, 155, 92, 0.1), transparent);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 6px;
+        }
+
+        .subsection h4 {
+            font-family: 'Crimson Pro', serif;
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .key-point {
+            background: linear-gradient(135deg, rgba(26, 77, 111, 0.05) 0%, rgba(200, 90, 63, 0.05) 100%);
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .key-point strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .diagram-box {
+            background: linear-gradient(to bottom, #f5f0ea, #faf7f4);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .diagram-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .axis-diagram {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            margin: 0 auto;
+            border-left: 3px solid var(--text);
+            border-bottom: 3px solid var(--text);
+        }
+
+        .axis-label {
+            position: absolute;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .y-axis-label {
+            top: -25px;
+            left: 10px;
+        }
+
+        .x-axis-label {
+            bottom: -25px;
+            right: 10px;
+        }
+
+        .supply-line, .demand-line {
+            position: absolute;
+            width: 2px;
+            height: 350px;
+            transform-origin: bottom left;
+        }
+
+        .supply-line {
+            background: var(--secondary);
+            transform: rotate(55deg);
+            left: 10%;
+        }
+
+        .demand-line {
+            background: var(--primary);
+            transform: rotate(-35deg);
+            left: 10%;
+        }
+
+        .point {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 2px solid var(--text);
+        }
+
+        .list-enhanced {
+            list-style: none;
+            counter-reset: item;
+        }
+
+        .list-enhanced li {
+            counter-increment: item;
+            padding-left: 3rem;
+            position: relative;
+            margin-bottom: 1.25rem;
+            line-height: 1.8;
+        }
+
+        .list-enhanced li::before {
+            content: counter(item);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--secondary);
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .sidebar-card {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--primary);
+        }
+
+        .sidebar-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-card ul {
+            list-style: none;
+        }
+
+        .sidebar-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .sidebar-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .evaluation-box {
+            background: linear-gradient(135deg, rgba(90, 143, 111, 0.1) 0%, rgba(200, 90, 63, 0.1) 100%);
+            border: 2px solid var(--success);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .evaluation-box h4 {
+            color: var(--success);
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .pros, .cons {
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .pros {
+            background: linear-gradient(135deg, rgba(90, 143, 111, 0.15), rgba(90, 143, 111, 0.05));
+            border-left: 4px solid var(--success);
+        }
+
+        .cons {
+            background: linear-gradient(135deg, rgba(217, 127, 63, 0.15), rgba(217, 127, 63, 0.05));
+            border-left: 4px solid var(--warning);
+        }
+
+        .pros h4, .cons h4 {
+            font-family: 'Crimson Pro', serif;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .pros h4 { color: var(--success); }
+        .cons h4 { color: var(--warning); }
+
+        .question-bank {
+            background: linear-gradient(135deg, var(--primary) 0%, #2a6d94 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+
+        .question-bank h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            color: white;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 0.75rem;
+        }
+
+        .question {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .question-tag {
+            background: var(--secondary);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .marks-tag {
+            background: var(--accent);
+            color: var(--text);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .answer-guidance {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .answer-guidance strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        thead {
+            background: var(--primary);
+            color: white;
+        }
+
+        th {
+            padding: 1.25rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        td {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr:hover {
+            background: rgba(26, 77, 111, 0.05);
+        }
+
+        .formula {
+            background: linear-gradient(to right, rgba(26, 77, 111, 0.1), rgba(200, 90, 63, 0.1));
+            padding: 1.25rem;
+            border-radius: 8px;
+            text-align: center;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.2rem;
+            margin: 1.5rem 0;
+            border: 2px solid var(--accent);
+            font-weight: 600;
+        }
+
+        .footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 968px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pros-cons {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+        }
+
+        .collapsible {
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .collapsible::after {
+            content: '▼';
+            color: var(--secondary);
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .collapsible.active::after {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .collapsible-content.active {
+            max-height: 5000px;
+        }
+
+        .highlight-box {
+            background: var(--accent);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 1rem 0;
+            box-shadow: 0 4px 12px rgba(232, 155, 92, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="topic-badge">Topic 19 | Microeconomics</div>
+            <h1>Government Intervention in Markets</h1>
+            <p class="subtitle">Purpose, Methods, and Evaluation for Pearson A-Level Economics</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="intro-section">
+            <h2>Introduction to Government Intervention</h2>
+            <p><strong>Government intervention</strong> occurs when the government becomes directly involved in the market mechanism to correct market failures, achieve equity goals, or promote economic welfare. When markets fail to allocate resources efficiently or when the market outcome is deemed socially undesirable, governments have various policy tools at their disposal to intervene.</p>
+            <p style="margin-top: 1rem;">This comprehensive guide covers all the key methods of government intervention you need to master for Pearson A-Level Economics Paper 1, including detailed analysis, evaluation points, and practice questions based on past paper patterns.</p>
+        </div>
+
+        <div class="content-grid">
+            <div class="main-content">
+                <!-- Section 1: Why Government Intervene -->
+                <div class="section">
+                    <h2>1. Purpose of Government Intervention</h2>
+                    
+                    <p>Governments intervene in markets for several key reasons. Understanding the rationale behind intervention is crucial for evaluation.</p>
+
+                    <div class="subsection">
+                        <h4>1.1 Correct Market Failure</h4>
+                        <p>Markets may fail to allocate resources efficiently due to:</p>
+                        <ul class="list-enhanced">
+                            <li><strong>Externalities:</strong> When production or consumption creates costs or benefits for third parties not reflected in market prices (e.g., pollution, education)</li>
+                            <li><strong>Public Goods:</strong> Non-excludable and non-rival goods that would be under-provided by the free market (e.g., street lighting, national defense)</li>
+                            <li><strong>Merit Goods:</strong> Goods that are under-consumed in a free market because individuals don't fully appreciate their benefits (e.g., healthcare, education)</li>
+                            <li><strong>Demerit Goods:</strong> Goods that are over-consumed because individuals don't fully appreciate their costs (e.g., cigarettes, alcohol)</li>
+                            <li><strong>Information Failure:</strong> When consumers or producers lack perfect information to make optimal decisions</li>
+                            <li><strong>Monopoly Power:</strong> When firms restrict output and charge higher prices than would occur under perfect competition</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>1.2 Achieve Equity Objectives</h4>
+                        <p>Markets may produce outcomes that are considered unfair or socially undesirable:</p>
+                        <div class="key-point">
+                            <strong>Income Redistribution:</strong> Free markets can result in significant income inequality. Governments intervene through progressive taxation, welfare benefits, and minimum wage legislation to reduce inequality.
+                        </div>
+                        <div class="key-point">
+                            <strong>Access to Essential Services:</strong> Ensuring all citizens can access basic necessities like healthcare, education, and housing regardless of income.
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>1.3 Promote Economic Growth and Stability</h4>
+                        <p>Governments intervene to manage the macroeconomy and support long-term growth through subsidies for research and development, infrastructure investment, and stabilization policies during economic downturns.</p>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>1.4 Protect Consumers and Workers</h4>
+                        <p>Regulations ensure product safety, fair trading practices, workplace health and safety standards, and prevent exploitation of workers and consumers.</p>
+                    </div>
+                </div>
+
+                <!-- Section 2: Indirect Taxes -->
+                <div class="section">
+                    <h2>2. Indirect Taxes</h2>
+                    
+                    <p><strong>Indirect taxes</strong> are taxes on expenditure, levied on the purchase of goods and services. They are particularly useful for addressing negative externalities and demerit goods.</p>
+
+                    <div class="subsection">
+                        <h4>2.1 Types of Indirect Taxes</h4>
+                        
+                        <div class="key-point">
+                            <strong>Specific (Unit) Tax:</strong> A fixed amount of tax per unit sold (e.g., £0.50 per litre of petrol). This causes a parallel shift in the supply curve upward by the amount of the tax.
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Ad Valorem Tax:</strong> A percentage tax on the value of the good (e.g., VAT at 20%). This causes the supply curve to pivot upward, with the vertical distance between S and S+tax increasing as price increases.
+                        </div>
+                    </div>
+
+                    <div class="diagram-box">
+                        <div class="diagram-title">Impact of Specific Tax on Market Equilibrium</div>
+                        <svg width="100%" viewBox="0 0 500 400" style="max-width: 500px; margin: 0 auto;">
+                            <!-- Axes -->
+                            <line x1="50" y1="350" x2="50" y2="50" stroke="#2a2a2a" stroke-width="2"/>
+                            <line x1="50" y1="350" x2="450" y2="350" stroke="#2a2a2a" stroke-width="2"/>
+                            
+                            <!-- Labels -->
+                            <text x="30" y="40" font-size="14" font-weight="600" fill="#2a2a2a">Price</text>
+                            <text x="400" y="370" font-size="14" font-weight="600" fill="#2a2a2a">Quantity</text>
+                            
+                            <!-- Supply curves -->
+                            <line x1="50" y1="320" x2="400" y2="80" stroke="#c85a3f" stroke-width="3"/>
+                            <text x="410" y="85" font-size="13" font-weight="600" fill="#c85a3f">S</text>
+                            
+                            <line x1="50" y1="240" x2="400" y2="30" stroke="#c85a3f" stroke-width="3" stroke-dasharray="5,5"/>
+                            <text x="410" y="35" font-size="13" font-weight="600" fill="#c85a3f">S+Tax</text>
+                            
+                            <!-- Demand curve -->
+                            <line x1="80" y1="80" x2="400" y2="320" stroke="#1a4d6f" stroke-width="3"/>
+                            <text x="410" y="325" font-size="13" font-weight="600" fill="#1a4d6f">D</text>
+                            
+                            <!-- Equilibrium points -->
+                            <circle cx="240" cy="200" r="6" fill="#e89b5c" stroke="#2a2a2a" stroke-width="2"/>
+                            <text x="250" y="200" font-size="12" font-weight="600" fill="#2a2a2a">E₁</text>
+                            
+                            <circle cx="180" cy="160" r="6" fill="#e89b5c" stroke="#2a2a2a" stroke-width="2"/>
+                            <text x="190" y="155" font-size="12" font-weight="600" fill="#2a2a2a">E₂</text>
+                            
+                            <!-- Tax arrow -->
+                            <line x1="240" y1="200" x2="240" y2="130" stroke="#d97f3f" stroke-width="2" marker-end="url(#arrowhead)"/>
+                            <text x="245" y="165" font-size="12" font-weight="600" fill="#d97f3f">Tax</text>
+                            
+                            <!-- Dashed lines to axes -->
+                            <line x1="240" y1="200" x2="240" y2="350" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                            <line x1="180" y1="160" x2="180" y2="350" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                            <line x1="50" y1="200" x2="240" y2="200" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                            <line x1="50" y1="160" x2="180" y2="160" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                            
+                            <!-- Axis labels -->
+                            <text x="230" y="370" font-size="11" fill="#2a2a2a">Q₂</text>
+                            <text x="170" y="370" font-size="11" fill="#2a2a2a">Q₁</text>
+                            <text x="20" y="205" font-size="11" fill="#2a2a2a">P₁</text>
+                            <text x="20" y="165" font-size="11" fill="#2a2a2a">P₂</text>
+                            
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                                    <polygon points="0 0, 10 5, 0 10" fill="#d97f3f"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>2.2 Effects of Indirect Taxes</h4>
+                        
+                        <ul class="list-enhanced">
+                            <li><strong>Increased Price:</strong> Consumer price rises from P₁ to P₂, though by less than the full amount of the tax</li>
+                            <li><strong>Reduced Quantity:</strong> Quantity traded falls from Q₁ to Q₂, reducing consumption of the demerit good or good with negative externalities</li>
+                            <li><strong>Tax Incidence:</strong> The burden of tax is shared between consumers (higher price paid) and producers (lower price received)</li>
+                            <li><strong>Government Revenue:</strong> Tax revenue = Tax per unit × Quantity sold after tax</li>
+                            <li><strong>Welfare Loss:</strong> Creates deadweight loss (area of allocative inefficiency) due to reduced trade</li>
+                        </ul>
+
+                        <div class="highlight-box">
+                            💡 Key Insight: The incidence of tax depends on the price elasticity of demand (PED) and price elasticity of supply (PES). When demand is inelastic, consumers bear most of the tax burden. When supply is inelastic, producers bear most of the burden.
+                        </div>
+                    </div>
+
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h4>✓ Advantages</h4>
+                            <ul>
+                                <li>Internalizes negative externalities by making consumers/producers pay for social costs</li>
+                                <li>Raises government revenue that can fund public services</li>
+                                <li>Works with market forces rather than against them</li>
+                                <li>Can be specifically targeted at problematic goods</li>
+                                <li>Provides incentive for producers to find less harmful alternatives</li>
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h4>✗ Disadvantages</h4>
+                            <ul>
+                                <li>Difficult to quantify the exact external cost and set the optimal tax level</li>
+                                <li>Regressive impact - hits low-income households proportionally harder</li>
+                                <li>May lead to black markets if tax is too high</li>
+                                <li>Effectiveness depends on PED - if demand is inelastic, consumption won't fall much</li>
+                                <li>Creates deadweight welfare loss</li>
+                                <li>Administrative costs of collection</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Subsidies -->
+                <div class="section">
+                    <h2>3. Subsidies</h2>
+                    
+                    <p><strong>Subsidies</strong> are payments by the government to producers or consumers to encourage production or consumption of goods with positive externalities or merit goods.</p>
+
+                    <div class="subsection">
+                        <h4>3.1 How Subsidies Work</h4>
+                        <p>A subsidy effectively reduces the cost of production, shifting the supply curve to the right (or downward). This results in:</p>
+                        <ul class="list-enhanced">
+                            <li>Lower market price from P₁ to P₂</li>
+                            <li>Higher quantity traded from Q₁ to Q₂</li>
+                            <li>Consumers pay less, producers receive more (subsidy fills the gap)</li>
+                            <li>Increased consumption of merit goods or goods with positive externalities</li>
+                        </ul>
+                    </div>
+
+                    <div class="diagram-box">
+                        <div class="diagram-title">Impact of Subsidy on Market Equilibrium</div>
+                        <svg width="100%" viewBox="0 0 500 400" style="max-width: 500px; margin: 0 auto;">
+                            <!-- Axes -->
+                            <line x1="50" y1="350" x2="50" y2="50" stroke="#2a2a2a" stroke-width="2"/>
+                            <line x1="50" y1="350" x2="450" y2="350" stroke="#2a2a2a" stroke-width="2"/>
+                            
+                            <!-- Labels -->
+                            <text x="30" y="40" font-size="14" font-weight="600" fill="#2a2a2a">Price</text>
+                            <text x="400" y="370" font-size="14" font-weight="600" fill="#2a2a2a">Quantity</text>
+                            
+                            <!-- Supply curves -->
+                            <line x1="50" y1="300" x2="400" y2="100" stroke="#c85a3f" stroke-width="3"/>
+                            <text x="410" y="105" font-size="13" font-weight="600" fill="#c85a3f">S</text>
+                            
+                            <line x1="50" y1="240" x2="400" y2="60" stroke="#5a8f6f" stroke-width="3" stroke-dasharray="5,5"/>
+                            <text x="410" y="65" font-size="13" font-weight="600" fill="#5a8f6f">S+Subsidy</text>
+                            
+                            <!-- Demand curve -->
+                            <line x1="80" y1="80" x2="400" y2="320" stroke="#1a4d6f" stroke-width="3"/>
+                            <text x="410" y="325" font-size="13" font-weight="600" fill="#1a4d6f">D</text>
+                            
+                            <!-- Equilibrium points -->
+                            <circle cx="220" cy="180" r="6" fill="#e89b5c" stroke="#2a2a2a" stroke-width="2"/>
+                            <text x="230" y="180" font-size="12" font-weight="600" fill="#2a2a2a">E₁</text>
+                            
+                            <circle cx="280" cy="210" r="6" fill="#e89b5c" stroke="#2a2a2a" stroke-width="2"/>
+                            <text x="290" y="210" font-size="12" font-weight="600" fill="#2a2a2a">E₂</text>
+                            
+                            <!-- Subsidy arrow -->
+                            <line x1="280" y1="210" x2="280" y2="150" stroke="#5a8f6f" stroke-width="2" marker-start="url(#arrowhead2)"/>
+                            <text x="285" y="180" font-size="12" font-weight="600" fill="#5a8f6f">Subsidy</text>
+                            
+                            <!-- Dashed lines -->
+                            <line x1="220" y1="180" x2="220" y2="350" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                            <line x1="280" y1="210" x2="280" y2="350" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                            <line x1="50" y1="180" x2="220" y2="180" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                            <line x1="50" y1="210" x2="280" y2="210" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                            
+                            <!-- Axis labels -->
+                            <text x="210" y="370" font-size="11" fill="#2a2a2a">Q₁</text>
+                            <text x="270" y="370" font-size="11" fill="#2a2a2a">Q₂</text>
+                            <text x="20" y="185" font-size="11" fill="#2a2a2a">P₁</text>
+                            <text x="20" y="215" font-size="11" fill="#2a2a2a">P₂</text>
+                            
+                            <defs>
+                                <marker id="arrowhead2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+                                    <polygon points="0 0, 10 5, 0 10" fill="#5a8f6f"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>3.2 Examples of Subsidies</h4>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Sector</th>
+                                        <th>Example</th>
+                                        <th>Purpose</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Public Transport</td>
+                                        <td>Rail fare subsidies</td>
+                                        <td>Reduce traffic congestion and pollution (positive externalities)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Education</td>
+                                        <td>Free university tuition</td>
+                                        <td>Increase human capital and productivity (merit good)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Renewable Energy</td>
+                                        <td>Solar panel grants</td>
+                                        <td>Reduce carbon emissions (positive externalities)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Agriculture</td>
+                                        <td>Farming subsidies</td>
+                                        <td>Food security and rural employment</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Healthcare</td>
+                                        <td>Vaccination programs</td>
+                                        <td>Herd immunity (positive externality)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h4>✓ Advantages</h4>
+                            <ul>
+                                <li>Encourages production/consumption of merit goods</li>
+                                <li>Makes essential services more affordable</li>
+                                <li>Can correct positive externalities by encouraging beneficial activities</li>
+                                <li>Supports struggling industries or promotes strategic sectors</li>
+                                <li>Can improve equity by making necessities affordable</li>
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h4>✗ Disadvantages</h4>
+                            <ul>
+                                <li>Opportunity cost - government funds could be used elsewhere</li>
+                                <li>Creates producer dependency and reduces incentives for efficiency</li>
+                                <li>Difficult to calculate the optimal subsidy level</li>
+                                <li>May lead to over-production and wasteful consumption</li>
+                                <li>Government failure - subsidies may be influenced by political lobbying</li>
+                                <li>Can distort trade if domestic producers are subsidized vs foreign competitors</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Maximum Prices -->
+                <div class="section">
+                    <h2>4. Maximum Price Controls (Price Ceilings)</h2>
+                    
+                    <p>A <strong>maximum price</strong> (or price ceiling) is a legally imposed maximum price that can be charged for a good or service. To be effective, it must be set <em>below</em> the free market equilibrium price.</p>
+
+                    <div class="subsection">
+                        <h4>4.1 Effects of Maximum Prices</h4>
+                        
+                        <div class="diagram-box">
+                            <div class="diagram-title">Maximum Price Below Equilibrium</div>
+                            <svg width="100%" viewBox="0 0 500 400" style="max-width: 500px; margin: 0 auto;">
+                                <!-- Axes -->
+                                <line x1="50" y1="350" x2="50" y2="50" stroke="#2a2a2a" stroke-width="2"/>
+                                <line x1="50" y1="350" x2="450" y2="350" stroke="#2a2a2a" stroke-width="2"/>
+                                
+                                <!-- Supply curve -->
+                                <line x1="50" y1="300" x2="400" y2="100" stroke="#c85a3f" stroke-width="3"/>
+                                <text x="410" y="105" font-size="13" font-weight="600" fill="#c85a3f">S</text>
+                                
+                                <!-- Demand curve -->
+                                <line x1="80" y1="80" x2="400" y2="320" stroke="#1a4d6f" stroke-width="3"/>
+                                <text x="410" y="325" font-size="13" font-weight="600" fill="#1a4d6f">D</text>
+                                
+                                <!-- Equilibrium point -->
+                                <circle cx="240" cy="190" r="6" fill="#e89b5c" stroke="#2a2a2a" stroke-width="2"/>
+                                <text x="250" y="190" font-size="12" font-weight="600" fill="#2a2a2a">E</text>
+                                
+                                <!-- Maximum price line -->
+                                <line x1="50" y1="250" x2="450" y2="250" stroke="#d97f3f" stroke-width="3" stroke-dasharray="8,4"/>
+                                <text x="360" y="240" font-size="13" font-weight="600" fill="#d97f3f">P max</text>
+                                
+                                <!-- Shortage -->
+                                <line x1="160" y1="250" x2="160" y2="350" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                                <line x1="320" y1="250" x2="320" y2="350" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                                <line x1="160" y1="320" x2="320" y2="320" stroke="#d97f3f" stroke-width="4"/>
+                                <text x="220" y="310" font-size="13" font-weight="600" fill="#d97f3f">Shortage</text>
+                                
+                                <!-- Labels -->
+                                <text x="30" y="40" font-size="14" font-weight="600" fill="#2a2a2a">Price</text>
+                                <text x="400" y="370" font-size="14" font-weight="600" fill="#2a2a2a">Quantity</text>
+                                <text x="150" y="370" font-size="11" fill="#2a2a2a">Qs</text>
+                                <text x="235" y="370" font-size="11" fill="#2a2a2a">Q*</text>
+                                <text x="310" y="370" font-size="11" fill="#2a2a2a">Qd</text>
+                                
+                                <line x1="50" y1="190" x2="240" y2="190" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                                <text x="20" y="195" font-size="11" fill="#2a2a2a">P*</text>
+                            </svg>
+                        </div>
+
+                        <p><strong>Consequences of maximum prices:</strong></p>
+                        <ul class="list-enhanced">
+                            <li><strong>Shortage:</strong> Quantity demanded (Qd) exceeds quantity supplied (Qs) at the maximum price, creating excess demand</li>
+                            <li><strong>Non-price Rationing:</strong> Queuing, waiting lists, or discrimination by sellers to allocate scarce goods</li>
+                            <li><strong>Black Markets:</strong> Illegal markets may emerge where goods are sold above the maximum price</li>
+                            <li><strong>Reduced Quality:</strong> Producers may cut costs by reducing quality to remain profitable</li>
+                            <li><strong>Welfare Loss:</strong> Allocative inefficiency as not all mutually beneficial trades occur</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>4.2 Examples of Maximum Prices</h4>
+                        <div class="key-point">
+                            <strong>Rent Controls:</strong> Maximum rents on housing to keep accommodation affordable (e.g., New York, Berlin). Results in housing shortages and reduced quality of rental properties.
+                        </div>
+                        <div class="key-point">
+                            <strong>Food Price Controls:</strong> Maximum prices on staple foods during crises to ensure affordability. Can lead to shortages and black markets.
+                        </div>
+                        <div class="key-point">
+                            <strong>Price Caps on Utilities:</strong> Energy price caps to protect consumers from excessive charges. May reduce investment in infrastructure.
+                        </div>
+                    </div>
+
+                    <div class="evaluation-box">
+                        <h4>Evaluation Points</h4>
+                        <p><strong>Equity vs Efficiency Trade-off:</strong> Maximum prices improve affordability and equity but create allocative inefficiency and market distortions.</p>
+                        <p><strong>Long-run Effects:</strong> In the short run, shortages may be limited, but in the long run, reduced investment and supply can worsen shortages.</p>
+                        <p><strong>Enforcement Costs:</strong> Significant resources needed to prevent black markets and ensure compliance.</p>
+                    </div>
+                </div>
+
+                <!-- Section 5: Minimum Prices -->
+                <div class="section">
+                    <h2>5. Minimum Price Controls (Price Floors)</h2>
+                    
+                    <p>A <strong>minimum price</strong> (or price floor) is a legally imposed minimum price that must be paid for a good or service. To be effective, it must be set <em>above</em> the free market equilibrium price.</p>
+
+                    <div class="subsection">
+                        <h4>5.1 Effects of Minimum Prices</h4>
+                        
+                        <div class="diagram-box">
+                            <div class="diagram-title">Minimum Price Above Equilibrium</div>
+                            <svg width="100%" viewBox="0 0 500 400" style="max-width: 500px; margin: 0 auto;">
+                                <!-- Axes -->
+                                <line x1="50" y1="350" x2="50" y2="50" stroke="#2a2a2a" stroke-width="2"/>
+                                <line x1="50" y1="350" x2="450" y2="350" stroke="#2a2a2a" stroke-width="2"/>
+                                
+                                <!-- Supply curve -->
+                                <line x1="50" y1="300" x2="400" y2="100" stroke="#c85a3f" stroke-width="3"/>
+                                <text x="410" y="105" font-size="13" font-weight="600" fill="#c85a3f">S</text>
+                                
+                                <!-- Demand curve -->
+                                <line x1="80" y1="80" x2="400" y2="320" stroke="#1a4d6f" stroke-width="3"/>
+                                <text x="410" y="325" font-size="13" font-weight="600" fill="#1a4d6f">D</text>
+                                
+                                <!-- Equilibrium point -->
+                                <circle cx="240" cy="190" r="6" fill="#e89b5c" stroke="#2a2a2a" stroke-width="2"/>
+                                <text x="250" y="190" font-size="12" font-weight="600" fill="#2a2a2a">E</text>
+                                
+                                <!-- Minimum price line -->
+                                <line x1="50" y1="140" x2="450" y2="140" stroke="#5a8f6f" stroke-width="3" stroke-dasharray="8,4"/>
+                                <text x="360" y="130" font-size="13" font-weight="600" fill="#5a8f6f">P min</text>
+                                
+                                <!-- Surplus -->
+                                <line x1="170" y1="140" x2="170" y2="350" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                                <line x1="310" y1="140" x2="310" y2="350" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                                <line x1="170" y1="320" x2="310" y2="320" stroke="#5a8f6f" stroke-width="4"/>
+                                <text x="220" y="310" font-size="13" font-weight="600" fill="#5a8f6f">Surplus</text>
+                                
+                                <!-- Labels -->
+                                <text x="30" y="40" font-size="14" font-weight="600" fill="#2a2a2a">Price</text>
+                                <text x="400" y="370" font-size="14" font-weight="600" fill="#2a2a2a">Quantity</text>
+                                <text x="160" y="370" font-size="11" fill="#2a2a2a">Qd</text>
+                                <text x="235" y="370" font-size="11" fill="#2a2a2a">Q*</text>
+                                <text x="300" y="370" font-size="11" fill="#2a2a2a">Qs</text>
+                                
+                                <line x1="50" y1="190" x2="240" y2="190" stroke="#999" stroke-width="1" stroke-dasharray="3,3"/>
+                                <text x="20" y="195" font-size="11" fill="#2a2a2a">P*</text>
+                            </svg>
+                        </div>
+
+                        <p><strong>Consequences of minimum prices:</strong></p>
+                        <ul class="list-enhanced">
+                            <li><strong>Surplus:</strong> Quantity supplied (Qs) exceeds quantity demanded (Qd) at the minimum price, creating excess supply</li>
+                            <li><strong>Government Intervention Required:</strong> Government may need to buy surplus or implement production quotas</li>
+                            <li><strong>Higher Costs for Consumers:</strong> Those who continue to buy pay higher prices</li>
+                            <li><strong>Welfare Loss:</strong> Allocative inefficiency as too much is produced relative to what consumers value</li>
+                            <li><strong>Unemployment (for labor):</strong> If applied to wages, can cause unemployment</li>
+                        </ul>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>5.2 Examples of Minimum Prices</h4>
+                        
+                        <div class="key-point">
+                            <strong>National Minimum Wage (NMW):</strong> Legal minimum hourly wage to protect low-paid workers. Set above equilibrium wage in some labor markets, potentially causing unemployment, especially for young/unskilled workers.
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Agricultural Price Supports:</strong> EU Common Agricultural Policy (CAP) historically used minimum prices to guarantee farmer incomes. Led to butter mountains and wine lakes as government bought surplus production.
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Minimum Unit Pricing for Alcohol:</strong> Scotland's policy sets minimum price per unit of alcohol to reduce harmful drinking. Creates surplus only if set too high relative to market equilibrium.
+                        </div>
+                    </div>
+
+                    <div class="evaluation-box">
+                        <h4>Evaluation: National Minimum Wage</h4>
+                        <p><strong>For:</strong> Reduces poverty and inequality, increases living standards for low-paid workers, may increase productivity through efficiency wage effects, reduces reliance on welfare benefits.</p>
+                        <p><strong>Against:</strong> May cause unemployment if set too high (especially for young/unskilled workers), firms may pass costs onto consumers, could accelerate automation/outsourcing, depends on PED for labor.</p>
+                        <p><strong>Depends on:</strong> The level at which it's set (close to equilibrium = minimal unemployment), the elasticity of demand for labor (inelastic = less unemployment), regional wage differences (London vs rural areas).</p>
+                    </div>
+                </div>
+
+                <!-- Section 6: Regulation -->
+                <div class="section">
+                    <h2>6. Government Regulation</h2>
+                    
+                    <p><strong>Regulation</strong> involves government-imposed rules and standards that control the behavior of firms and individuals. Unlike taxes and subsidies that work through price mechanisms, regulations use legal mandates.</p>
+
+                    <div class="subsection">
+                        <h4>6.1 Types of Regulation</h4>
+                        
+                        <div class="key-point">
+                            <strong>Environmental Regulations:</strong> Pollution limits, emissions standards (e.g., EU emissions trading scheme), bans on harmful substances (e.g., CFCs), waste disposal requirements.
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Health and Safety Regulations:</strong> Workplace safety standards, food hygiene requirements, product safety standards, mandatory warning labels (e.g., cigarette packages).
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Consumer Protection:</strong> Advertising standards, weights and measures, consumer rights legislation, financial services regulation (e.g., FCA).
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Competition Regulation:</strong> Anti-monopoly laws, merger control, prevention of anti-competitive practices (e.g., CMA in UK).
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Professional Licensing:</strong> Requirements for doctors, lawyers, teachers to ensure minimum standards of competence.
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>6.2 Command and Control vs Market-Based Approaches</h4>
+                        
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Aspect</th>
+                                        <th>Command and Control (Regulation)</th>
+                                        <th>Market-Based (Taxes/Permits)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>How it works</td>
+                                        <td>Sets specific rules/limits (e.g., max pollution of 100 units)</td>
+                                        <td>Changes prices/incentives (e.g., tax per unit of pollution)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Certainty</td>
+                                        <td>Guarantees specific outcome (e.g., pollution reduced by X)</td>
+                                        <td>Uncertain quantity response (depends on elasticity)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Efficiency</td>
+                                        <td>Less efficient - same rule for all firms regardless of cost</td>
+                                        <td>More efficient - firms with lower abatement costs reduce more</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Innovation</td>
+                                        <td>Little incentive to exceed standards</td>
+                                        <td>Strong incentive to innovate and reduce further</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monitoring</td>
+                                        <td>Requires enforcement and inspections</td>
+                                        <td>Self-enforcing through price mechanism</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h4>✓ Advantages of Regulation</h4>
+                            <ul>
+                                <li>Provides certainty - guarantees specific outcomes</li>
+                                <li>Can target specific harmful behaviors directly</li>
+                                <li>Easier for firms to understand than complex tax systems</li>
+                                <li>No regressive effects unlike taxes</li>
+                                <li>Effective for information failures (e.g., mandatory labeling)</li>
+                                <li>Can ban particularly harmful products/practices entirely</li>
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h4>✗ Disadvantages of Regulation</h4>
+                            <ul>
+                                <li>Less economically efficient - one-size-fits-all approach</li>
+                                <li>High enforcement and monitoring costs</li>
+                                <li>Can be inflexible and slow to adapt to changing circumstances</li>
+                                <li>May stifle innovation and impose high compliance costs on firms</li>
+                                <li>Risk of regulatory capture - industries influencing regulators</li>
+                                <li>Can create barriers to entry, reducing competition</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 7: Tradable Pollution Permits -->
+                <div class="section">
+                    <h2>7. Tradable Pollution Permits (Cap and Trade)</h2>
+                    
+                    <p><strong>Tradable pollution permits</strong> combine regulation with market mechanisms. Government sets a cap on total pollution, issues permits, and allows firms to trade them.</p>
+
+                    <div class="subsection">
+                        <h4>7.1 How Cap and Trade Works</h4>
+                        
+                        <ol class="list-enhanced">
+                            <li><strong>Cap Setting:</strong> Government determines the maximum acceptable level of pollution (e.g., total CO₂ emissions)</li>
+                            <li><strong>Permit Allocation:</strong> Permits are allocated to firms (by auction or grandfathering). Each permit allows a certain amount of pollution</li>
+                            <li><strong>Trading:</strong> Firms that can reduce pollution cheaply sell excess permits to firms facing high abatement costs</li>
+                            <li><strong>Market Price:</strong> A market price for permits emerges based on supply (cap) and demand</li>
+                            <li><strong>Flexibility:</strong> Firms choose how to comply - reduce emissions or buy permits - whichever is cheaper</li>
+                        </ol>
+
+                        <div class="highlight-box">
+                            💡 Real-World Example: The EU Emissions Trading System (EU ETS) is the world's largest carbon market, covering power generation and industry across Europe. It has helped reduce emissions while allowing market flexibility.
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>7.2 Economic Efficiency of Tradable Permits</h4>
+                        
+                        <p>Tradable permits achieve <strong>allocative efficiency</strong> because pollution reduction occurs where it's cheapest:</p>
+                        
+                        <div class="key-point">
+                            <strong>Example:</strong> Firm A can reduce pollution for £50 per unit. Firm B faces costs of £200 per unit. Permits trade at £100.
+                            <br><br>
+                            Result: Firm A reduces pollution and sells permits to Firm B at £100. A profits £50 (£100 revenue - £50 cost). B saves £100 (£200 abatement cost - £100 permit cost). Total abatement costs are minimized while achieving the same environmental outcome.
+                        </div>
+                    </div>
+
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h4>✓ Advantages</h4>
+                            <ul>
+                                <li>Certainty of environmental outcome (cap guarantees maximum pollution)</li>
+                                <li>Economically efficient - pollution reduced at lowest cost</li>
+                                <li>Strong incentive for innovation in green technology</li>
+                                <li>Flexible for firms - choose cheapest compliance method</li>
+                                <li>Government can raise revenue through permit auctions</li>
+                                <li>Can gradually reduce cap to achieve tighter environmental goals</li>
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h4>✗ Disadvantages</h4>
+                            <ul>
+                                <li>Complex to design and administer</li>
+                                <li>Requires robust monitoring and enforcement</li>
+                                <li>Initial allocation can be contentious (free permits vs auction)</li>
+                                <li>Permit price volatility can create uncertainty for firms</li>
+                                <li>May concentrate pollution in certain areas (environmental justice concerns)</li>
+                                <li>Doesn't guarantee specific pollution levels in particular locations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 8: State Provision -->
+                <div class="section">
+                    <h2>8. State Provision of Goods and Services</h2>
+                    
+                    <p>In some cases, the government directly provides goods and services rather than relying on private sector provision. This is common for <strong>public goods</strong> and <strong>merit goods</strong>.</p>
+
+                    <div class="subsection">
+                        <h4>8.1 Public Goods</h4>
+                        <p>Goods with characteristics of <strong>non-excludability</strong> (cannot prevent non-payers from benefiting) and <strong>non-rivalry</strong> (one person's consumption doesn't reduce availability for others) must be state-provided:</p>
+                        
+                        <div class="key-point">
+                            <strong>Examples:</strong> National defense, street lighting, flood defenses, public parks, lighthouses, law and order.
+                        </div>
+
+                        <p><strong>Free Rider Problem:</strong> Private firms won't provide public goods because they can't charge for them (non-excludable). Consumers have no incentive to pay (can free-ride on others' payments). Result is market failure - no provision or under-provision.</p>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>8.2 Merit Goods</h4>
+                        <p>Goods that are under-consumed in a free market can be provided free at the point of use by the state:</p>
+                        
+                        <div class="key-point">
+                            <strong>Examples:</strong> Healthcare (NHS in UK), education (state schools and universities), museums and libraries, public broadcasting (BBC).
+                        </div>
+
+                        <p><strong>Rationale:</strong> Positive externalities (social benefits exceed private benefits), information failure (people underestimate benefits), equity considerations (ensuring universal access regardless of income).</p>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>8.3 State vs Private Provision</h4>
+                        
+                        <div class="pros-cons">
+                            <div class="pros">
+                                <h4>✓ State Provision</h4>
+                                <ul>
+                                    <li>Solves free rider problem for public goods</li>
+                                    <li>Ensures universal access (equity)</li>
+                                    <li>Can account for externalities</li>
+                                    <li>No profit motive - focus on social welfare</li>
+                                    <li>Economies of scale in provision</li>
+                                </ul>
+                            </div>
+                            <div class="cons">
+                                <h4>✗ Private Provision</h4>
+                                <ul>
+                                    <li>Productive efficiency (profit motive reduces costs)</li>
+                                    <li>Consumer choice and innovation</li>
+                                    <li>Responsiveness to consumer preferences</li>
+                                    <li>No burden on government finances</li>
+                                    <li>Avoids government failure</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="evaluation-box">
+                        <h4>Government Failure in State Provision</h4>
+                        <p>State provision can suffer from inefficiencies: lack of profit motive reduces incentive for cost control, bureaucracy and red tape, political interference, potential over-provision driven by political considerations, slower innovation compared to private sector.</p>
+                    </div>
+                </div>
+
+                <!-- Section 9: Information Provision -->
+                <div class="section">
+                    <h2>9. Information Provision and Nudge Theory</h2>
+                    
+                    <p>When market failure results from <strong>information failure</strong>, government can intervene by providing information or using behavioral insights to "nudge" better decisions.</p>
+
+                    <div class="subsection">
+                        <h4>9.1 Information Campaigns</h4>
+                        
+                        <div class="key-point">
+                            <strong>Health Campaigns:</strong> Anti-smoking campaigns, obesity awareness (Change4Life), sexual health information, reducing binge drinking.
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Safety Campaigns:</strong> Road safety (Think! campaign), fire safety, workplace safety information.
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Environmental Campaigns:</strong> Energy saving advice, recycling promotion, climate change awareness.
+                        </div>
+
+                        <div class="key-point">
+                            <strong>Financial Education:</strong> Money advice services, pension guidance, consumer rights information.
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>9.2 Nudge Theory</h4>
+                        
+                        <p><strong>Nudge theory</strong> uses behavioral economics to guide people toward better choices without restricting freedom or significantly changing economic incentives.</p>
+
+                        <p><strong>Key principles:</strong></p>
+                        <ul class="list-enhanced">
+                            <li><strong>Default Options:</strong> Automatic enrollment in pension schemes (can opt out). People tend to stick with defaults due to inertia.</li>
+                            <li><strong>Social Norms:</strong> Messages like "9 out of 10 people pay tax on time" leverage people's desire to conform.</li>
+                            <li><strong>Simplification:</strong> Making healthy choices easier (e.g., fruit at checkout instead of candy).</li>
+                            <li><strong>Salience:</strong> Highlighting key information (e.g., traffic light food labeling).</li>
+                            <li><strong>Framing:</strong> Presenting information in ways that influence behavior (e.g., "90% fat free" vs "10% fat").</li>
+                        </ul>
+
+                        <div class="highlight-box">
+                            💡 UK Example: Opt-out organ donation in England (2020) - people are automatically donors unless they actively opt out. This is expected to save hundreds of lives by dramatically increasing donor registrations.
+                        </div>
+                    </div>
+
+                    <div class="pros-cons">
+                        <div class="pros">
+                            <h4>✓ Advantages</h4>
+                            <ul>
+                                <li>Low cost compared to regulation or financial incentives</li>
+                                <li>Preserves freedom of choice (libertarian paternalism)</li>
+                                <li>Can be very effective for certain behaviors</li>
+                                <li>No enforcement costs</li>
+                                <li>Politically acceptable - not seen as "nanny state"</li>
+                            </ul>
+                        </div>
+                        <div class="cons">
+                            <h4>✗ Disadvantages</h4>
+                            <ul>
+                                <li>May be ineffective for strongly addictive goods (e.g., cigarettes)</li>
+                                <li>Information overload - people ignore campaigns</li>
+                                <li>Difficult to measure effectiveness</li>
+                                <li>Ethical concerns about manipulation</li>
+                                <li>May not reach all groups equally (digital divide)</li>
+                                <li>Slow to change behavior - takes time</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 10: Government Failure -->
+                <div class="section">
+                    <h2>10. Government Failure</h2>
+                    
+                    <p><strong>Government failure</strong> occurs when government intervention leads to a misallocation of resources and a net welfare loss compared to the free market outcome. Intervention may fail to correct market failure or even make matters worse.</p>
+
+                    <div class="subsection">
+                        <h4>10.1 Causes of Government Failure</h4>
+                        
+                        <div class="key-point">
+                            <strong>1. Imperfect Information</strong>
+                            <br>Governments lack perfect information about external costs/benefits, optimal tax/subsidy levels, consumer preferences, and future market conditions. Example: Setting a carbon tax too high may cause excessive production costs and business failures.
+                        </div>
+
+                        <div class="key-point">
+                            <strong>2. Administrative and Enforcement Costs</strong>
+                            <br>Significant resources required to monitor, enforce, and administer policies. Example: Cost of monitoring compliance with environmental regulations, collecting taxes, preventing tax evasion.
+                        </div>
+
+                        <div class="key-point">
+                            <strong>3. Unintended Consequences</strong>
+                            <br>Policies may have unexpected effects. Examples: Rent controls lead to housing shortages; minimum wages cause unemployment; regulations create barriers to entry, reducing competition.
+                        </div>
+
+                        <div class="key-point">
+                            <strong>4. Political Considerations</strong>
+                            <br>Policies influenced by short-term electoral cycles, pressure from lobby groups, political ideology rather than economic evidence. Example: Agricultural subsidies maintained due to farming lobby despite economic inefficiency.
+                        </div>
+
+                        <div class="key-point">
+                            <strong>5. Regulatory Capture</strong>
+                            <br>Industries influence regulators to serve their interests. Example: Financial regulators may be too lenient on banks they're supposed to regulate, especially if regulators hope for future employment in the industry.
+                        </div>
+
+                        <div class="key-point">
+                            <strong>6. Distorted Incentives</strong>
+                            <br>Government support can reduce efficiency incentives. Examples: Subsidies create producer dependency; state provision reduces competition; welfare benefits may reduce work incentives (poverty trap).
+                        </div>
+
+                        <div class="key-point">
+                            <strong>7. Policy Timing Issues</strong>
+                            <br>Recognition lag (time to identify problem), decision lag (time to design policy), implementation lag (time to implement), impact lag (time for effects to occur). By the time policy takes effect, the problem may have changed.
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <h4>10.2 Examples of Government Failure</h4>
+                        
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Policy</th>
+                                        <th>Intended Outcome</th>
+                                        <th>Government Failure</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Rent controls</td>
+                                        <td>Affordable housing</td>
+                                        <td>Housing shortages, reduced quality, black markets</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CAP price supports</td>
+                                        <td>Support farmer incomes</td>
+                                        <td>Overproduction (butter mountains), high consumer prices, environmental damage</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Prohibition (alcohol/drugs)</td>
+                                        <td>Reduce consumption</td>
+                                        <td>Black markets, organized crime, loss of tax revenue</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Energy subsidies</td>
+                                        <td>Lower energy costs</td>
+                                        <td>Encourages wasteful consumption, opportunity cost, benefits wealthy more</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Import tariffs</td>
+                                        <td>Protect domestic industry</td>
+                                        <td>Higher prices for consumers, retaliation from trade partners, inefficient production</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="evaluation-box">
+                        <h4>Evaluating Government Intervention</h4>
+                        <p><strong>Key Question:</strong> Does government intervention improve resource allocation compared to market failure, or does government failure mean the intervention makes things worse?</p>
+                        <br>
+                        <p><strong>Consider:</strong></p>
+                        <ul>
+                            <li>Magnitude of market failure vs cost of government failure</li>
+                            <li>Long-run vs short-run effects</li>
+                            <li>Equity vs efficiency trade-offs</li>
+                            <li>Administrative feasibility and enforcement costs</li>
+                            <li>Political acceptability and sustainability of policy</li>
+                            <li>Alternative policy options (e.g., regulation vs taxation)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-card">
+                    <h3>📚 Key Concepts</h3>
+                    <ul>
+                        <li>Market Failure</li>
+                        <li>Externalities</li>
+                        <li>Merit & Demerit Goods</li>
+                        <li>Public Goods</li>
+                        <li>Information Failure</li>
+                        <li>Monopoly Power</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>🎯 Policy Tools</h3>
+                    <ul>
+                        <li>Indirect Taxes</li>
+                        <li>Subsidies</li>
+                        <li>Price Controls</li>
+                        <li>Regulation</li>
+                        <li>Tradable Permits</li>
+                        <li>State Provision</li>
+                        <li>Information</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>💭 Evaluation Skills</h3>
+                    <ul>
+                        <li>Consider magnitude</li>
+                        <li>Short vs long run</li>
+                        <li>PED and PES matter</li>
+                        <li>Government failure</li>
+                        <li>Equity vs efficiency</li>
+                        <li>Real-world examples</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>📊 Key Diagrams</h3>
+                    <ul>
+                        <li>Tax and subsidy</li>
+                        <li>Maximum price</li>
+                        <li>Minimum price</li>
+                        <li>Externality diagrams</li>
+                        <li>Deadweight loss</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>✍️ Exam Tips</h3>
+                    <ul>
+                        <li>Always draw diagrams</li>
+                        <li>Use real examples</li>
+                        <li>Evaluate elasticity</li>
+                        <li>Consider alternatives</li>
+                        <li>Discuss government failure</li>
+                        <li>Conclude decisively</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practice Questions Section -->
+        <div class="question-bank">
+            <h2>📝 Practice Questions (Past Paper Style)</h2>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-tag">Multiple Choice</span>
+                    <span class="marks-tag">1 mark</span>
+                </div>
+                <p class="question-text">Which of the following is most likely to result from the imposition of an indirect tax on cigarettes?</p>
+                <p>A) An increase in consumer surplus<br>
+                B) A parallel upward shift in the demand curve<br>
+                C) A decrease in producer surplus<br>
+                D) An increase in the quantity of cigarettes consumed</p>
+                <div class="answer-guidance">
+                    <strong>Answer: C</strong>
+                    Indirect taxes shift the supply curve upward/left, leading to higher prices and lower quantities traded. Producer surplus decreases as producers receive a lower price net of tax. Consumer surplus also falls but wasn't an option. The demand curve doesn't shift - only movement along it occurs.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-tag">Short Answer</span>
+                    <span class="marks-tag">4 marks</span>
+                </div>
+                <p class="question-text">Explain why the incidence of an indirect tax on a good depends on the price elasticity of demand for that good.</p>
+                <div class="answer-guidance">
+                    <strong>Guidance:</strong> Define incidence (how tax burden is shared). When PED is inelastic, quantity demanded is unresponsive to price changes, so consumers cannot easily avoid the tax by reducing consumption significantly. Producers can pass most of the tax onto consumers through higher prices. When PED is elastic, consumers are responsive to price changes and will significantly reduce quantity demanded if price rises. Producers must absorb more of the tax burden to avoid large sales losses. Include a diagram showing different tax incidence with elastic vs inelastic demand curves.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-tag">Short Answer</span>
+                    <span class="marks-tag">6 marks</span>
+                </div>
+                <p class="question-text">Explain two reasons why a government might introduce a maximum price control on food products.</p>
+                <div class="answer-guidance">
+                    <strong>Guidance:</strong> 
+                    <br><strong>Reason 1 - Equity/Affordability:</strong> To ensure low-income households can afford essential goods. Food is a necessity with no close substitutes, and rising prices disproportionately hurt the poor. Maximum prices improve equity by keeping food affordable.
+                    <br><strong>Reason 2 - Political/Social Stability:</strong> High food prices can cause social unrest and political instability. Governments may intervene during crises (wars, natural disasters, inflation) to maintain social order and protect consumers from exploitation.
+                    <br>Draw a maximum price diagram showing shortage that results. Could also mention: protect consumers from monopoly power, reduce cost-push inflation.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-tag">Data Response</span>
+                    <span class="marks-tag">8 marks</span>
+                </div>
+                <p class="question-text">Evaluate the effectiveness of using subsidies to increase the consumption of renewable energy.</p>
+                <div class="answer-guidance">
+                    <strong>Structure:</strong>
+                    <br><strong>Introduction:</strong> Define subsidy and explain why renewable energy is under-consumed (positive externalities).
+                    <br><strong>Point 1 FOR:</strong> Subsidies reduce price, increase consumption (diagram). Internalizes positive externalities. Examples: solar panel grants, feed-in tariffs.
+                    <br><strong>Point 2 FOR:</strong> Supports infant industry, encourages innovation, reduces carbon emissions.
+                    <br><strong>Point 1 AGAINST:</strong> Opportunity cost - funds could be used elsewhere (healthcare, education). Size of subsidy difficult to calculate.
+                    <br><strong>Point 2 AGAINST:</strong> May create producer dependency, reduce efficiency incentives. Government failure if poorly targeted.
+                    <br><strong>Evaluation:</strong> Effectiveness depends on PED (inelastic = less increase), size of subsidy, whether combined with other policies (taxes on fossil fuels). Long-run vs short-run effects. Alternative: regulation or carbon taxes.
+                    <br><strong>Conclusion:</strong> Overall judgment with justification.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-tag">Essay</span>
+                    <span class="marks-tag">15 marks</span>
+                </div>
+                <p class="question-text">Assess whether indirect taxation is the most effective way for a government to reduce the consumption of demerit goods such as alcohol.</p>
+                <div class="answer-guidance">
+                    <strong>Essay Structure:</strong>
+                    <br><strong>Introduction:</strong> Define demerit goods and why they're over-consumed (negative externalities, information failure). State that various policy options exist.
+                    <br>
+                    <br><strong>Main Body - Indirect Taxes:</strong>
+                    <br>• Explain how taxes work (diagram with specific tax)
+                    <br>• Advantages: internalizes externality, raises revenue, targeted, preserves choice
+                    <br>• Disadvantages: depends on PED (alcohol often inelastic), regressive, may create black markets
+                    <br>• Example: minimum unit pricing for alcohol in Scotland, sugar tax on soft drinks
+                    <br>
+                    <br><strong>Alternative 1 - Regulation:</strong>
+                    <br>• Age restrictions, licensing laws, advertising bans, drunk-driving laws
+                    <br>• More certain outcomes but less efficient, no revenue
+                    <br>• Example: alcohol advertising watershed
+                    <br>
+                    <br><strong>Alternative 2 - Information/Education:</strong>
+                    <br>• Campaigns about health risks, nudge theory, mandatory labeling
+                    <br>• Low cost, preserves freedom, but slow and may be ignored
+                    <br>• Example: "Drink Aware" campaigns
+                    <br>
+                    <br><strong>Alternative 3 - Combination Approach:</strong>
+                    <br>• Multiple policies together may be most effective
+                    <br>• Taxes + regulation + education
+                    <br>
+                    <br><strong>Evaluation Throughout:</strong>
+                    <br>• Depends on PED - if inelastic, taxes less effective than regulation
+                    <br>• Depends on policy objectives - revenue vs consumption reduction
+                    <br>• Consider government failure (enforcement costs, unintended consequences)
+                    <br>• Equity considerations - taxes hit poor harder
+                    <br>• Long-run vs short-run effects
+                    <br>
+                    <br><strong>Conclusion:</strong>
+                    <br>Taxation has advantages (revenue, works with market) but likely needs to be combined with other measures for maximum effectiveness. No single "best" approach - depends on specific demerit good, PED, government priorities, and social context. For alcohol with inelastic demand, regulation and education may be needed alongside taxation.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-tag">Essay</span>
+                    <span class="marks-tag">20 marks</span>
+                </div>
+                <p class="question-text">To what extent should governments use market-based policies rather than regulation to deal with the problem of pollution?</p>
+                <div class="answer-guidance">
+                    <strong>Extended Essay Structure:</strong>
+                    <br><strong>Introduction:</strong> Define market-based policies (taxes, tradable permits) and regulation (command-and-control). Explain that pollution creates negative externalities requiring government intervention.
+                    <br>
+                    <br><strong>Section 1 - Market-Based Policies (Taxes):</strong>
+                    <br>• How pollution taxes work (Pigouvian tax diagram)
+                    <br>• Advantages: economically efficient, incentivizes innovation, raises revenue, flexible
+                    <br>• Disadvantages: difficult to quantify external cost, uncertain pollution reduction, may be regressive
+                    <br>• Example: carbon tax, congestion charge
+                    <br>
+                    <br><strong>Section 2 - Market-Based Policies (Tradable Permits):</strong>
+                    <br>• How cap-and-trade systems work
+                    <br>• Advantages: certainty of outcome, efficient allocation, innovation incentive
+                    <br>• Disadvantages: complex to administer, permit price volatility, initial allocation issues
+                    <br>• Example: EU ETS
+                    <br>
+                    <br><strong>Section 3 - Regulation:</strong>
+                    <br>• Direct controls (emission limits, bans, standards)
+                    <br>• Advantages: certainty, simple for firms, can ban particularly harmful activities
+                    <br>• Disadvantages: economically inefficient (one-size-fits-all), high enforcement costs, inflexible, stifles innovation
+                    <br>• Examples: catalytic converters mandatory, ULEZ in London
+                    <br>
+                    <br><strong>Section 4 - Comparative Evaluation:</strong>
+                    <br>• Efficiency: Market-based more efficient (pollution reduced where cheapest)
+                    <br>• Certainty: Regulation guarantees outcome; taxes don't (depends on PED)
+                    <br>• Administrative costs: Both require monitoring but taxes may be easier
+                    <br>• Innovation: Market-based creates ongoing incentives; regulation encourages meeting minimum only
+                    <br>• Equity: Taxes may be regressive; regulation applies equally
+                    <br>• Political acceptability: Regulation may face less opposition than "new taxes"
+                    <br>
+                    <br><strong>Section 5 - Contextual Factors:</strong>
+                    <br>• Type of pollution (local vs global, acute vs chronic)
+                    <br>• PED/PES of the polluting activity
+                    <br>• Urgency of problem (climate emergency may require regulation)
+                    <br>• Institutional capacity (developing countries may lack capacity for complex permit systems)
+                    <br>• Industry characteristics (some industries more suited to permits, others to regulation)
+                    <br>
+                    <br><strong>Section 6 - Government Failure Considerations:</strong>
+                    <br>• Taxes: wrong rate, lobbying for exemptions, avoidance
+                    <br>• Permits: regulatory capture, permit price manipulation, monitoring difficulties
+                    <br>• Regulation: capture by industry, excessive bureaucracy, unintended consequences
+                    <br>
+                    <br><strong>Conclusion:</strong>
+                    <br>No single approach is always superior. Market-based policies generally more economically efficient and better for ongoing innovation. However, regulation may be preferable when: certainty crucial, immediate action needed, activity should be banned entirely, or administrative capacity limited. In practice, combination approach often best: set clear regulations (e.g., ban most harmful chemicals) while using market mechanisms for gradual improvements (carbon pricing, permit trading). The "extent" depends on specific pollution problem, country context, urgency, and policy objectives (efficiency vs certainty vs equity).
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-tag">Data Response</span>
+                    <span class="marks-tag">10 marks</span>
+                </div>
+                <p class="question-text">Assess the likely impact of introducing a national minimum wage on unemployment in low-skilled labor markets.</p>
+                <div class="answer-guidance">
+                    <strong>Structure:</strong>
+                    <br><strong>Introduction:</strong> Define NMW and explain it's a price floor set above equilibrium wage in some markets.
+                    <br>
+                    <br><strong>Point 1 - Unemployment Effect:</strong>
+                    <br>• Draw minimum wage diagram showing surplus of labor (unemployment)
+                    <br>• Explain: At P(min), Qs > Qd, creating unemployment of (Qs - Qd)
+                    <br>• Young/unskilled workers most affected as productivity may not justify minimum wage
+                    <br>• Firms may substitute capital for labor (automation)
+                    <br>
+                    <br><strong>Point 2 - Depends on PED for Labor:</strong>
+                    <br>• If labor demand is inelastic (few substitutes, labor small % of costs), unemployment effect small
+                    <br>• If elastic (easy to automate, labor high % of costs), larger unemployment
+                    <br>• Evidence mixed - some studies show minimal unemployment effects
+                    <br>
+                    <br><strong>Point 3 - Other Factors:</strong>
+                    <br>• Level of minimum wage (close to equilibrium = minimal effect)
+                    <br>• Monopsony power: if employers have wage-setting power, minimum wage may actually increase employment by making market more competitive
+                    <br>• Efficiency wage effects: higher wages may increase productivity, offsetting costs
+                    <br>• Regional variations: minimum wage above equilibrium in some areas (rural), below in others (London)
+                    <br>
+                    <br><strong>Evaluation:</strong>
+                    <br>• Empirical evidence: UK minimum wage hasn't caused significant unemployment
+                    <br>• Benefits (reduced poverty, reduced inequality) vs costs (potential unemployment)
+                    <br>• Long-run vs short-run: unemployment may be higher in long run as firms adjust
+                    <br>• Depends on state of economy: during recession, effect stronger
+                    <br>
+                    <br><strong>Conclusion:</strong>
+                    <br>Likely impact depends on magnitude of minimum wage increase, elasticity of demand for labor, presence of monopsony power, and state of economy. Modest increases unlikely to cause significant unemployment, but aggressive increases in low-wage sectors could. Overall effect on welfare depends on balancing unemployment against poverty reduction.
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-tag">Short Answer</span>
+                    <span class="marks-tag">6 marks</span>
+                </div>
+                <p class="question-text">Explain why government failure may occur when a government intervenes to correct market failure.</p>
+                <div class="answer-guidance">
+                    <strong>Answer Points:</strong>
+                    <br><strong>1. Imperfect Information:</strong> Governments lack complete information about costs, benefits, and optimal policy levels. May set taxes/subsidies at wrong level, failing to correct market failure efficiently. Example: difficulty quantifying external costs of pollution.
+                    <br>
+                    <br><strong>2. Unintended Consequences:</strong> Policies may have unexpected negative effects that outweigh benefits. Example: rent controls intended to help renters actually cause housing shortages and reduced quality, harming those they aimed to help.
+                    <br>
+                    <br><strong>3. Administrative Costs:</strong> Costs of implementing, monitoring, and enforcing policies may exceed benefits of intervention. Resources used for administration represent opportunity cost. Example: complex tax collection systems, regulatory inspections.
+                    <br>
+                    <br><strong>Could also mention:</strong> Political considerations (short-term thinking, lobby groups), regulatory capture, distorted incentives, policy lags.
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="margin-top: 3rem; background: linear-gradient(135deg, rgba(26, 77, 111, 0.1), rgba(200, 90, 63, 0.1));">
+            <h2>📖 Quick Revision Summary</h2>
+            
+            <h3>Essential Formulae</h3>
+            <div class="formula">Tax Revenue = Tax per unit × Quantity sold after tax</div>
+            <div class="formula">Subsidy Cost = Subsidy per unit × Quantity sold after subsidy</div>
+            
+            <h3>Key Evaluation Points</h3>
+            <ul class="list-enhanced">
+                <li><strong>Depends on elasticity:</strong> PED and PES determine effectiveness of taxes/subsidies and incidence</li>
+                <li><strong>Government failure:</strong> Intervention may worsen resource allocation due to imperfect information, unintended consequences, or political factors</li>
+                <li><strong>Long-run vs short-run:</strong> Effects may differ over time (e.g., supply more elastic in long run)</li>
+                <li><strong>Opportunity cost:</strong> Government spending on intervention means less available for alternative uses</li>
+                <li><strong>Equity vs efficiency:</strong> Trade-offs between fair outcomes and efficient resource allocation</li>
+            </ul>
+
+            <h3>Common Mistakes to Avoid</h3>
+            <div class="key-point">
+                <strong>❌ Don't just describe - evaluate!</strong> A-Level requires analysis and evaluation, not just explanation. Always consider "it depends on..." and "however..."
+            </div>
+            <div class="key-point">
+                <strong>❌ Don't ignore diagrams:</strong> Diagrams are essential for showing tax/subsidy effects, price controls, and welfare changes. Always draw them clearly and label fully.
+            </div>
+            <div class="key-point">
+                <strong>❌ Don't forget real-world examples:</strong> Reference actual policies (sugar tax, NMW, EU ETS) to demonstrate applied understanding.
+            </div>
+            <div class="key-point">
+                <strong>❌ Don't assume intervention always works:</strong> Always consider potential for government failure alongside market failure correction.
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p><strong>Government Intervention in Markets</strong> | Pearson A-Level Economics Topic 19</p>
+        <p>This educational resource covers the purpose and methods of government intervention for microeconomics paper 1</p>
+        <p style="margin-top: 1rem; opacity: 0.8;">Good luck with your revision! 🎓</p>
+    </div>
+
+    <script>
+        // Add collapsible functionality (if needed in future)
+        document.querySelectorAll('.collapsible').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const content = this.nextElementSibling;
+                content.classList.toggle('active');
+            });
+        });
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
